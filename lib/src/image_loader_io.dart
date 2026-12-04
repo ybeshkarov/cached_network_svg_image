@@ -18,11 +18,14 @@ class PlatformImageLoader {
     } on FileSystemException {
       await cacheManager.removeFile(cacheKey);
 
+      // No `force`: when several images show the same SVG, their retries
+      // share one download. A forced download replaces the in-flight one,
+      // and flutter_cache_manager then throws a null check for the queued
+      // duplicates (Baseflow/flutter_cache_manager#338).
       final fileInfo = await cacheManager.downloadFile(
         url,
         key: cacheKey,
         authHeaders: headers ?? {},
-        force: true,
       );
 
       return fileInfo.file.readAsBytes();

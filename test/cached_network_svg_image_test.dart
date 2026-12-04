@@ -38,7 +38,7 @@ void main() {
     expect(cacheManager.downloadRequests, hasLength(1));
     expect(cacheManager.downloadRequests.single.url, url);
     expect(cacheManager.downloadRequests.single.key, expectedCacheKey);
-    expect(cacheManager.downloadRequests.single.force, isTrue);
+    expect(cacheManager.downloadRequests.single.force, isFalse);
     expect(find.byType(SvgPicture), findsOneWidget);
     expect(find.text('error'), findsNothing);
     expect(tester.takeException(), isNull);
